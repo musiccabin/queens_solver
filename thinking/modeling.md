@@ -41,4 +41,18 @@ While solving the puzzle, we can:
 
 ## Machine Learning
 
-Hoping to see if I can implement a GNN (Graph Neural Network) and RL (Reinforcement Learning) model. 
+Hoping to see if I can implement a GNN (Graph Neural Network) and experiment with an RL (Reinforcement Learning) model.
+
+### GNN (Graph Neural Network)
+
+My hope is that each block (i.e. graph node) carries information about itself as well as other relevant information, such as selected useful information about its surrounding blocks, other blocks in the color region it belongs to, etc. Ideally, each node stores a network of information that is useful for immediate puzzle solving, while any irrelevant information is gradually "forgotten" as the irrelevancy increases throughout problem solving.
+
+### RL (Reinforcement Learning)
+
+I want to see if we can help the model recognize and develop effective strategies. A successful strategy is defined by coming up with efficient problem solving approaches that are dependent upon recognized patterns of the puzzle boards. I hope the model will eventually learn to recognize different puzzle patterns and adaptively select or combine strategies based on the given puzzle board's unique structure and regional layout.
+
+My imagined setup:
+
+- State: Current queen coordinates, the color regions they belong to, and available blocks where new queens can be placed
+- Action: New queens can be placed on appropriate blocks within limits of game rules. Existing queens can be removed before or after new queens are placed.
+- Reward: Actions that minimize both backtracking efforts and total number of queen placement action attempts receive high rewards.
